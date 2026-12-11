@@ -21,8 +21,14 @@ export function FailureRecoveryCenter({
 
   const inError = status?.state === "error";
   const hasFood = Boolean(status?.has_food);
+  const canReturnKitchen = !readOnlyLocked && !busy && inError && hasFood;
+  const canClearFood = !readOnlyLocked && !busy && inError && hasFood;
+  const canReset = !readOnlyLocked && !busy && inError && !hasFood;
 
   const invokeRecover = async (action: "return_kitchen" | "food_cleared" | "reset") => {
+    if (readOnlyLocked || busy || !inError) return;
+    if ((action === "return_kitchen" || action === "food_cleared") && !hasFood) return;
+    if (action === "reset" && hasFood) return;
     setBusy(true);
     await sendCommand("/api/orders/recover", {
       action,
@@ -127,7 +133,14 @@ export function FailureRecoveryCenter({
         <button
           type="button"
           className="btn btn-primary"
-          disabled={readOnlyLocked || busy || !inError || !hasFood}
+          disabled={!canReturnKitchen}
+          title={
+            !inError
+              ? "Enabled only when state === 'error' and has_food === true"
+              : !hasFood
+              ? "No undelivered food on board"
+              : "Navigate back to kitchen to unload food"
+          }
           onClick={() => void invokeRecover("return_kitchen")}
         >
           <RotateCcw size={14} /> Return Food to Kitchen
@@ -135,7 +148,7 @@ export function FailureRecoveryCenter({
         <button
           type="button"
           className="btn btn-gold"
-          disabled={readOnlyLocked || busy || !inError || !hasFood}
+          disabled={!canClearFood}
           onClick={() => setConfirmClearModal(true)}
         >
           <ShieldCheck size={14} /> Mark Food Manually Cleared
@@ -143,7 +156,7 @@ export function FailureRecoveryCenter({
         <button
           type="button"
           className="btn"
-          disabled={readOnlyLocked || busy || !inError || hasFood}
+          disabled={!canReset}
           title={hasFood ? "Rejected while has_food=true" : "Reset error state"}
           onClick={() => void invokeRecover("reset")}
         >
