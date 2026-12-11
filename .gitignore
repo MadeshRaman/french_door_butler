@@ -1,0 +1,14 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.DS_Store
+dashboard/node_modules/
+*.sqlite3*
+*.db
+*.log
+tmp/
+/tmp/

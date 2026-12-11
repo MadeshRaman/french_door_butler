@@ -1,0 +1,566 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="french_door_cafe">
+
+    <!-- Self-contained directional sun light (avoids external model:// lookup) -->
+    <light name="sun" type="directional">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.82 0.80 0.77 1</diffuse>
+      <specular>0.18 0.18 0.18 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.45 0.15 -0.9</direction>
+    </light>
+
+    <!-- Lightweight warm indoor fill lights (non-shadow-casting for fast WSL2 RTF) -->
+    <light name="kitchen_warm_light" type="point">
+      <cast_shadows>false</cast_shadows>
+      <pose>2.0 2.0 2.8 0 0 0</pose>
+      <diffuse>1.0 0.94 0.86 1</diffuse>
+      <specular>0.12 0.10 0.08 1</specular>
+      <attenuation>
+        <range>10.0</range>
+        <constant>0.65</constant>
+        <linear>0.08</linear>
+        <quadratic>0.02</quadratic>
+      </attenuation>
+    </light>
+
+    <light name="dining_warm_light" type="point">
+      <cast_shadows>false</cast_shadows>
+      <pose>5.8 0.0 2.8 0 0 0</pose>
+      <diffuse>1.0 0.92 0.82 1</diffuse>
+      <specular>0.12 0.10 0.08 1</specular>
+      <attenuation>
+        <range>12.0</range>
+        <constant>0.65</constant>
+        <linear>0.07</linear>
+        <quadratic>0.02</quadratic>
+      </attenuation>
+    </light>
+
+    <!-- Self-contained warm cream matte terrazzo ground plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.941 0.918 0.882 1</ambient>
+            <diffuse>0.941 0.918 0.882 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <scene>
+      <ambient>0.74 0.71 0.68 1.0</ambient>
+      <background>0.92 0.90 0.86 1.0</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>2.4 -0.4 12.8 0 1.42 1.57</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>150</iters>
+          <precon_iters>0</precon_iters>
+          <sor>1.400000</sor>
+          <use_dynamic_moi_rescaling>1</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0.00001</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>2000.000000</contact_max_correcting_vel>
+          <contact_surface_layer>0.01000</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <!-- Subtle Visual Terrazzo Floor Inlay & Hospitality Zone Rugs (z <= 0.004m, no collision) -->
+    <model name="floor_hospitality_inlays">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <!-- Main interior warm ivory terrazzo slab -->
+        <visual name="interior_ivory_floor">
+          <cast_shadows>false</cast_shadows>
+          <pose>3.0 0.0 0.0006 0 0 0</pose>
+          <geometry><box><size>9.8 8.8 0.001</size></box></geometry>
+          <material><ambient>0.972 0.956 0.933 1</ambient><diffuse>0.972 0.956 0.933 1</diffuse></material>
+        </visual>
+        <!-- Terrazzo stone grid lines (x-direction bands) -->
+        <visual name="grid_y_neg3"><cast_shadows>false</cast_shadows><pose>3.0 -3.0 0.0011 0 0 0</pose><geometry><box><size>9.6 0.025 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_y_neg1"><cast_shadows>false</cast_shadows><pose>3.0 -1.5 0.0011 0 0 0</pose><geometry><box><size>9.6 0.025 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_y_0"><cast_shadows>false</cast_shadows><pose>3.0 0.0 0.0011 0 0 0</pose><geometry><box><size>9.6 0.025 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_y_pos1"><cast_shadows>false</cast_shadows><pose>3.0 1.5 0.0011 0 0 0</pose><geometry><box><size>9.6 0.025 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_y_pos3"><cast_shadows>false</cast_shadows><pose>3.0 3.0 0.0011 0 0 0</pose><geometry><box><size>9.6 0.025 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <!-- Terrazzo stone grid lines (y-direction bands) -->
+        <visual name="grid_x_neg1"><cast_shadows>false</cast_shadows><pose>-0.5 0.0 0.0011 0 0 0</pose><geometry><box><size>0.025 8.6 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_x_1"><cast_shadows>false</cast_shadows><pose>1.0 0.0 0.0011 0 0 0</pose><geometry><box><size>0.025 8.6 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_x_2_5"><cast_shadows>false</cast_shadows><pose>2.5 0.0 0.0011 0 0 0</pose><geometry><box><size>0.025 8.6 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_x_4"><cast_shadows>false</cast_shadows><pose>4.0 0.0 0.0011 0 0 0</pose><geometry><box><size>0.025 8.6 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_x_5_5"><cast_shadows>false</cast_shadows><pose>5.5 0.0 0.0011 0 0 0</pose><geometry><box><size>0.025 8.6 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+        <visual name="grid_x_7"><cast_shadows>false</cast_shadows><pose>7.0 0.0 0.0011 0 0 0</pose><geometry><box><size>0.025 8.6 0.0006</size></box></geometry><material><ambient>0.875 0.847 0.808 1</ambient><diffuse>0.875 0.847 0.808 1</diffuse></material></visual>
+
+        <!-- Kitchen hospitality mat (soft sage border + stone center) -->
+        <visual name="kitchen_zone_border"><cast_shadows>false</cast_shadows><pose>1.6 2.3 0.0014 0 0 0</pose><geometry><box><size>2.6 2.1 0.0008</size></box></geometry><material><ambient>0.247 0.431 0.345 1</ambient><diffuse>0.247 0.431 0.345 1</diffuse></material></visual>
+        <visual name="kitchen_zone_inner"><cast_shadows>false</cast_shadows><pose>1.6 2.3 0.0017 0 0 0</pose><geometry><box><size>2.46 1.96 0.0008</size></box></geometry><material><ambient>0.953 0.933 0.902 1</ambient><diffuse>0.953 0.933 0.902 1</diffuse></material></visual>
+
+        <!-- Dining hall woven rug inlay under dining gallery (muted sage border + warm linen) -->
+        <visual name="dining_rug_border"><cast_shadows>false</cast_shadows><pose>5.75 0.0 0.0014 0 0 0</pose><geometry><box><size>3.4 7.0 0.0008</size></box></geometry><material><ambient>0.247 0.431 0.345 1</ambient><diffuse>0.247 0.431 0.345 1</diffuse></material></visual>
+        <visual name="dining_rug_inner"><cast_shadows>false</cast_shadows><pose>5.75 0.0 0.0017 0 0 0</pose><geometry><box><size>3.24 6.84 0.0008</size></box></geometry><material><ambient>0.945 0.918 0.878 1</ambient><diffuse>0.945 0.918 0.878 1</diffuse></material></visual>
+
+        <!-- Service corridor runner leading through French Door passage (x=3.2) -->
+        <visual name="corridor_runner_terracotta"><cast_shadows>false</cast_shadows><pose>2.35 0.0 0.0020 0 0 0</pose><geometry><box><size>3.5 0.68 0.0008</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="corridor_runner_center"><cast_shadows>false</cast_shadows><pose>2.35 0.0 0.0022 0 0 0</pose><geometry><box><size>3.5 0.56 0.0008</size></box></geometry><material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Outer Perimeter Walls (EXACT existing <collision> boxes preserved) -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-2.0 0.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 9.2 1.2</size></box></geometry>
+        </collision>
+        <visual name="plaster_upper">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.20 9.2 0.9</size></box></geometry>
+          <material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material>
+        </visual>
+        <visual name="wainscot_lower">
+          <pose>0.008 0 -0.375 0 0 0</pose>
+          <geometry><box><size>0.21 9.2 0.45</size></box></geometry>
+          <material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material>
+        </visual>
+        <visual name="chair_rail_gold">
+          <pose>0.012 0 -0.145 0 0 0</pose>
+          <geometry><box><size>0.215 9.2 0.035</size></box></geometry>
+          <material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>8.0 0.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 9.2 1.2</size></box></geometry>
+        </collision>
+        <visual name="plaster_upper">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>0.20 9.2 0.9</size></box></geometry>
+          <material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material>
+        </visual>
+        <visual name="wainscot_lower">
+          <pose>-0.008 0 -0.375 0 0 0</pose>
+          <geometry><box><size>0.21 9.2 0.45</size></box></geometry>
+          <material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material>
+        </visual>
+        <visual name="chair_rail_gold">
+          <pose>-0.012 0 -0.145 0 0 0</pose>
+          <geometry><box><size>0.215 9.2 0.035</size></box></geometry>
+          <material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_north">
+      <static>true</static>
+      <pose>3.0 4.5 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10.2 0.2 1.2</size></box></geometry>
+        </collision>
+        <visual name="plaster_upper">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>10.2 0.20 0.9</size></box></geometry>
+          <material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material>
+        </visual>
+        <visual name="wainscot_lower">
+          <pose>0 -0.008 -0.375 0 0 0</pose>
+          <geometry><box><size>10.2 0.21 0.45</size></box></geometry>
+          <material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material>
+        </visual>
+        <visual name="chair_rail_gold">
+          <pose>0 -0.012 -0.145 0 0 0</pose>
+          <geometry><box><size>10.2 0.215 0.035</size></box></geometry>
+          <material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static>
+      <pose>3.0 -4.5 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10.2 0.2 1.2</size></box></geometry>
+        </collision>
+        <visual name="plaster_upper">
+          <pose>0 0 0.15 0 0 0</pose>
+          <geometry><box><size>10.2 0.20 0.9</size></box></geometry>
+          <material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material>
+        </visual>
+        <visual name="wainscot_lower">
+          <pose>0 0.008 -0.375 0 0 0</pose>
+          <geometry><box><size>10.2 0.21 0.45</size></box></geometry>
+          <material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material>
+        </visual>
+        <visual name="chair_rail_gold">
+          <pose>0 0.012 -0.145 0 0 0</pose>
+          <geometry><box><size>10.2 0.215 0.035</size></box></geometry>
+          <material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Entrance Architectural Vestibule Framing along West Wall (visual only) -->
+    <model name="entrance_vestibule_frame">
+      <static>true</static>
+      <pose>-1.88 -2.8 0 0 0 0</pose>
+      <link name="link">
+        <visual name="left_post"><pose>0 -0.75 0.95 0 0 0</pose><geometry><box><size>0.10 0.10 1.9</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="right_post"><pose>0 0.75 0.95 0 0 0</pose><geometry><box><size>0.10 0.10 1.9</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="glass_door_pane">
+          <pose>0.01 0 0.90 0 0 0</pose>
+          <geometry><box><size>0.03 1.40 1.75</size></box></geometry>
+          <material><ambient>0.60 0.72 0.75 1</ambient><diffuse>0.60 0.72 0.75 1</diffuse></material>
+          <transparency>0.55</transparency>
+        </visual>
+        <visual name="header_beam"><pose>0.02 0 1.92 0 0 0</pose><geometry><box><size>0.14 1.70 0.22</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="gold_handle_l"><pose>0.05 -0.10 0.95 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.36</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="gold_handle_r"><pose>0.05 0.10 0.95 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.36</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="entry_welcome_mat"><cast_shadows>false</cast_shadows><pose>0.42 0 0.0022 0 0 0</pose><geometry><box><size>0.65 1.35 0.002</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- French Door Partition (EXACT 3.2m wide open passage y in [-1.6, 1.6] and exact <collision> boxes) -->
+    <model name="french_door_partition_north">
+      <static>true</static>
+      <pose>3.2 3.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 2.8 1.2</size></box></geometry>
+        </collision>
+        <visual name="base_kickplate"><pose>0 0 -0.45 0 0 0</pose><geometry><box><size>0.20 2.8 0.30</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="mullion_inner"><pose>0 -1.34 0.35 0 0 0</pose><geometry><box><size>0.20 0.12 1.30</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="mullion_mid"><pose>0 0.0 0.35 0 0 0</pose><geometry><box><size>0.18 0.10 1.30</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="mullion_outer"><pose>0 1.34 0.35 0 0 0</pose><geometry><box><size>0.20 0.12 1.30</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="top_transom_bar"><pose>0 0 1.00 0 0 0</pose><geometry><box><size>0.20 2.8 0.10</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="glass_pane">
+          <pose>0 0 0.34 0 0 0</pose>
+          <geometry><box><size>0.04 2.58 1.24</size></box></geometry>
+          <material><ambient>0.62 0.73 0.74 1</ambient><diffuse>0.62 0.73 0.74 1</diffuse></material>
+          <transparency>0.55</transparency>
+        </visual>
+        <visual name="gold_door_pull"><pose>-0.11 -1.25 0.25 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.32</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="french_door_partition_south">
+      <static>true</static>
+      <pose>3.2 -3.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 2.8 1.2</size></box></geometry>
+        </collision>
+        <visual name="base_kickplate"><pose>0 0 -0.45 0 0 0</pose><geometry><box><size>0.20 2.8 0.30</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="mullion_inner"><pose>0 1.34 0.35 0 0 0</pose><geometry><box><size>0.20 0.12 1.30</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="mullion_mid"><pose>0 0.0 0.35 0 0 0</pose><geometry><box><size>0.18 0.10 1.30</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="mullion_outer"><pose>0 -1.34 0.35 0 0 0</pose><geometry><box><size>0.20 0.12 1.30</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="top_transom_bar"><pose>0 0 1.00 0 0 0</pose><geometry><box><size>0.20 2.8 0.10</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="glass_pane">
+          <pose>0 0 0.34 0 0 0</pose>
+          <geometry><box><size>0.04 2.58 1.24</size></box></geometry>
+          <material><ambient>0.62 0.73 0.74 1</ambient><diffuse>0.62 0.73 0.74 1</diffuse></material>
+          <transparency>0.55</transparency>
+        </visual>
+        <visual name="gold_door_pull"><pose>-0.11 1.25 0.25 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.32</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Overhead French Door Robotics Passage Arch (z in [1.95, 2.38] m, strictly above z=0.181m scan plane) -->
+    <model name="french_door_overhead_arch">
+      <static>true</static>
+      <pose>3.2 0.0 2.16 0 0 0</pose>
+      <link name="link">
+        <visual name="arch_beam"><pose>0 0 0 0 0 0</pose><geometry><box><size>0.24 3.40 0.36</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="gold_trim_lower"><pose>0 0 -0.17 0 0 0</pose><geometry><box><size>0.26 3.42 0.03</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="gold_trim_upper"><pose>0 0 0.17 0 0 0</pose><geometry><box><size>0.26 3.42 0.03</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="terracotta_center_plaque"><pose>0 0 0 0 0 0</pose><geometry><box><size>0.265 1.80 0.24</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <!-- Minimalist "FDR" monogram bars facing both sides & readable overhead -->
+        <visual name="emblem_ivory_band"><pose>0 0 0.01 0 0 0</pose><geometry><box><size>0.275 1.55 0.07</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <visual name="top_gold_monogram_strip"><pose>0 0 0.19 0 0 0</pose><geometry><box><size>0.14 1.65 0.01</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Kitchen Counter (EXACT existing <collision> box 2.0 x 0.7 x 0.9 m at (2.0, 3.5, 0.45) preserved) -->
+    <model name="kitchen_counter">
+      <static>true</static>
+      <pose>2.0 3.5 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.0 0.7 0.9</size></box></geometry>
+        </collision>
+        <!-- Fluted espresso base cabinetry -->
+        <visual name="cabinet_body"><pose>0 0 -0.03 0 0 0</pose><geometry><box><size>1.98 0.68 0.84</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="slat_1"><pose>-0.75 -0.342 -0.03 0 0 0</pose><geometry><box><size>0.06 0.015 0.78</size></box></geometry><material><ambient>0.27 0.20 0.16 1</ambient><diffuse>0.27 0.20 0.16 1</diffuse></material></visual>
+        <visual name="slat_2"><pose>-0.45 -0.342 -0.03 0 0 0</pose><geometry><box><size>0.06 0.015 0.78</size></box></geometry><material><ambient>0.27 0.20 0.16 1</ambient><diffuse>0.27 0.20 0.16 1</diffuse></material></visual>
+        <visual name="slat_3"><pose>-0.15 -0.342 -0.03 0 0 0</pose><geometry><box><size>0.06 0.015 0.78</size></box></geometry><material><ambient>0.27 0.20 0.16 1</ambient><diffuse>0.27 0.20 0.16 1</diffuse></material></visual>
+        <visual name="slat_4"><pose>0.15 -0.342 -0.03 0 0 0</pose><geometry><box><size>0.06 0.015 0.78</size></box></geometry><material><ambient>0.27 0.20 0.16 1</ambient><diffuse>0.27 0.20 0.16 1</diffuse></material></visual>
+        <visual name="slat_5"><pose>0.45 -0.342 -0.03 0 0 0</pose><geometry><box><size>0.06 0.015 0.78</size></box></geometry><material><ambient>0.27 0.20 0.16 1</ambient><diffuse>0.27 0.20 0.16 1</diffuse></material></visual>
+        <visual name="slat_6"><pose>0.75 -0.342 -0.03 0 0 0</pose><geometry><box><size>0.06 0.015 0.78</size></box></geometry><material><ambient>0.27 0.20 0.16 1</ambient><diffuse>0.27 0.20 0.16 1</diffuse></material></visual>
+        <!-- Matte ivory quartz countertop -->
+        <visual name="quartz_top"><pose>0 0 0.42 0 0 0</pose><geometry><box><size>2.02 0.72 0.06</size></box></geometry><material><ambient>0.975 0.960 0.935 1</ambient><diffuse>0.975 0.960 0.935 1</diffuse></material></visual>
+        <!-- Elevated gold pass-through rail (z = 1.08m above ground) -->
+        <visual name="rail_post_l"><pose>-0.65 -0.22 0.54 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.18</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="rail_post_r"><pose>0.65 -0.22 0.54 0 0 0</pose><geometry><cylinder><radius>0.015</radius><length>0.18</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="pass_rail_bar"><pose>0 -0.22 0.63 0 1.5708 0</pose><geometry><cylinder><radius>0.016</radius><length>1.36</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <!-- Terracotta espresso station & pass-warmer accents on counter (z > 0.9m) -->
+        <visual name="espresso_machine_body"><pose>-0.55 0.08 0.57 0 0 0</pose><geometry><box><size>0.36 0.28 0.24</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="serving_tray_ready"><pose>0.35 -0.05 0.46 0 0 0</pose><geometry><cylinder><radius>0.16</radius><length>0.02</length></cylinder></geometry><material><ambient>0.247 0.431 0.345 1</ambient><diffuse>0.247 0.431 0.345 1</diffuse></material></visual>
+        <!-- Overhead "KITCHEN PICKUP" fascia sign (z > 1.55m above ground) -->
+        <visual name="sign_post_l"><pose>-0.90 0.28 0.85 0 0 0</pose><geometry><box><size>0.04 0.04 0.80</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="sign_post_r"><pose>0.90 0.28 0.85 0 0 0</pose><geometry><box><size>0.04 0.04 0.80</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="fascia_board"><pose>0 0.25 1.24 0 0 0</pose><geometry><box><size>1.90 0.08 0.26</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="fascia_terracotta_accent"><pose>0 0.205 1.24 0 0 0</pose><geometry><box><size>1.74 0.02 0.16</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="fascia_gold_bar"><pose>0 0.192 1.24 0 0 0</pose><geometry><box><size>1.30 0.01 0.05</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Slim Non-Interfering Home Charging Totem flush against wall_west (visual only) -->
+    <model name="home_charging_totem">
+      <static>true</static>
+      <pose>-1.74 0.0 0.0 0 0 0</pose>
+      <link name="link">
+        <visual name="totem_plinth"><pose>0 0 0.03 0 0 0</pose><geometry><box><size>0.18 0.42 0.06</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="totem_column"><pose>-0.04 0 0.58 0 0 0</pose><geometry><box><size>0.10 0.32 1.04</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="totem_sage_indicator"><pose>0.015 0 0.20 0 0 0</pose><geometry><box><size>0.015 0.22 0.04</size></box></geometry><material><ambient>0.247 0.431 0.345 1</ambient><diffuse>0.247 0.431 0.345 1</diffuse></material></visual>
+        <visual name="totem_header_gold"><pose>-0.04 0 1.15 0 0 0</pose><geometry><box><size>0.12 0.44 0.14</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="totem_header_face"><pose>0.022 0 1.15 0 0 0</pose><geometry><box><size>0.01 0.38 0.09</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Dining Table 1 (EXACT <collision> 0.8x0.8x0.75 at (6.5, 2.4, 0.375) preserved; stop at (5.2, 2.4)) -->
+    <model name="table1">
+      <static>true</static>
+      <pose>6.5 2.4 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.8 0.8 0.75</size></box></geometry></collision>
+        <visual name="pedestal_base"><pose>0 0 -0.355 0 0 0</pose><geometry><cylinder><radius>0.24</radius><length>0.04</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="pedestal_column"><pose>0 0 -0.02 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>0.67</length></cylinder></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="tabletop_ivory"><pose>0 0 0.355 0 0 0</pose><geometry><box><size>0.80 0.80 0.045</size></box></geometry><material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material></visual>
+        <visual name="tabletop_gold_trim"><pose>0 0 0.332 0 0 0</pose><geometry><box><size>0.76 0.76 0.015</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="centerpiece_vase"><pose>0.10 0.0 0.435 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.11</length></cylinder></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <!-- Readable angled Table Number Placard "T1" facing -x & camera -->
+        <visual name="placard_stand"><pose>-0.20 0.0 0.40 0 0 0</pose><geometry><box><size>0.12 0.22 0.04</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="placard_board"><pose>-0.20 0.0 0.53 0 -0.45 0</pose><geometry><box><size>0.03 0.28 0.22</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <!-- Stroke-art "T1" in antique gold / ivory -->
+        <visual name="t1_T_top"><pose>-0.24 0.05 0.585 0 -0.45 0</pose><geometry><box><size>0.012 0.09 0.022</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <visual name="t1_T_stem"><pose>-0.205 0.05 0.52 0 -0.45 0</pose><geometry><box><size>0.012 0.024 0.12</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <visual name="t1_1_stem"><pose>-0.215 -0.05 0.53 0 -0.45 0</pose><geometry><box><size>0.012 0.026 0.13</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Dining Table 2 (EXACT <collision> 0.8x0.8x0.75 at (6.5, 0.0, 0.375) preserved; stop at (5.2, 0.0)) -->
+    <model name="table2">
+      <static>true</static>
+      <pose>6.5 0.0 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.8 0.8 0.75</size></box></geometry></collision>
+        <visual name="pedestal_base"><pose>0 0 -0.355 0 0 0</pose><geometry><cylinder><radius>0.24</radius><length>0.04</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="pedestal_column"><pose>0 0 -0.02 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>0.67</length></cylinder></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="tabletop_ivory"><pose>0 0 0.355 0 0 0</pose><geometry><box><size>0.80 0.80 0.045</size></box></geometry><material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material></visual>
+        <visual name="tabletop_gold_trim"><pose>0 0 0.332 0 0 0</pose><geometry><box><size>0.76 0.76 0.015</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="centerpiece_vase"><pose>0.10 0.0 0.435 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.11</length></cylinder></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <!-- Readable angled Table Number Placard "T2" facing -x & camera -->
+        <visual name="placard_stand"><pose>-0.20 0.0 0.40 0 0 0</pose><geometry><box><size>0.12 0.22 0.04</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="placard_board"><pose>-0.20 0.0 0.53 0 -0.45 0</pose><geometry><box><size>0.03 0.28 0.22</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="t2_T_top"><pose>-0.24 0.05 0.585 0 -0.45 0</pose><geometry><box><size>0.012 0.09 0.022</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <visual name="t2_T_stem"><pose>-0.205 0.05 0.52 0 -0.45 0</pose><geometry><box><size>0.012 0.024 0.12</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <!-- Digit "2" bars -->
+        <visual name="t2_2_top"><pose>-0.24 -0.05 0.585 0 -0.45 0</pose><geometry><box><size>0.012 0.075 0.02</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t2_2_mid"><pose>-0.215 -0.05 0.53 0 -0.45 0</pose><geometry><box><size>0.012 0.075 0.02</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t2_2_bot"><pose>-0.188 -0.05 0.475 0 -0.45 0</pose><geometry><box><size>0.012 0.075 0.02</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t2_2_tr"><pose>-0.228 -0.078 0.558 0 -0.45 0</pose><geometry><box><size>0.012 0.02 0.06</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t2_2_bl"><pose>-0.201 -0.022 0.502 0 -0.45 0</pose><geometry><box><size>0.012 0.02 0.06</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Dining Table 3 (EXACT <collision> 0.8x0.8x0.75 at (6.5, -2.4, 0.375) preserved; stop at (5.2, -2.4)) -->
+    <model name="table3">
+      <static>true</static>
+      <pose>6.5 -2.4 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.8 0.8 0.75</size></box></geometry></collision>
+        <visual name="pedestal_base"><pose>0 0 -0.355 0 0 0</pose><geometry><cylinder><radius>0.24</radius><length>0.04</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="pedestal_column"><pose>0 0 -0.02 0 0 0</pose><geometry><cylinder><radius>0.055</radius><length>0.67</length></cylinder></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="tabletop_ivory"><pose>0 0 0.355 0 0 0</pose><geometry><box><size>0.80 0.80 0.045</size></box></geometry><material><ambient>0.961 0.937 0.902 1</ambient><diffuse>0.961 0.937 0.902 1</diffuse></material></visual>
+        <visual name="tabletop_gold_trim"><pose>0 0 0.332 0 0 0</pose><geometry><box><size>0.76 0.76 0.015</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="centerpiece_vase"><pose>0.10 0.0 0.435 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.11</length></cylinder></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <!-- Readable angled Table Number Placard "T3" facing -x & camera -->
+        <visual name="placard_stand"><pose>-0.20 0.0 0.40 0 0 0</pose><geometry><box><size>0.12 0.22 0.04</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="placard_board"><pose>-0.20 0.0 0.53 0 -0.45 0</pose><geometry><box><size>0.03 0.28 0.22</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="t3_T_top"><pose>-0.24 0.05 0.585 0 -0.45 0</pose><geometry><box><size>0.012 0.09 0.022</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <visual name="t3_T_stem"><pose>-0.205 0.05 0.52 0 -0.45 0</pose><geometry><box><size>0.012 0.024 0.12</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <!-- Digit "3" bars -->
+        <visual name="t3_3_top"><pose>-0.24 -0.05 0.585 0 -0.45 0</pose><geometry><box><size>0.012 0.075 0.02</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t3_3_mid"><pose>-0.215 -0.05 0.53 0 -0.45 0</pose><geometry><box><size>0.012 0.075 0.02</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t3_3_bot"><pose>-0.188 -0.05 0.475 0 -0.45 0</pose><geometry><box><size>0.012 0.075 0.02</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="t3_3_spine"><pose>-0.215 -0.078 0.53 0 -0.45 0</pose><geometry><box><size>0.012 0.02 0.13</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Minimalist Bistro Chairs (<visual>-only, placed behind/beside tables at x >= 6.98m & |y-table_y| >= 0.58m) -->
+    <model name="bistro_chairs_t1">
+      <static>true</static>
+      <pose>6.5 2.4 0 0 0 0</pose>
+      <link name="link">
+        <!-- Back chair (+x = 0.62 -> world x = 7.12m) -->
+        <visual name="c1_seat"><pose>0.62 0 0.45 0 0 0</pose><geometry><box><size>0.36 0.36 0.04</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="c1_back"><pose>0.78 0 0.68 0 0 0</pose><geometry><box><size>0.04 0.36 0.42</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_a"><pose>0.48 -0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_b"><pose>0.48 0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_c"><pose>0.76 -0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_d"><pose>0.76 0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <!-- Side chair (+y = 0.62 -> tucked beside table1) -->
+        <visual name="c2_seat"><pose>0 0.62 0.45 0 0 0</pose><geometry><box><size>0.36 0.36 0.04</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="c2_back"><pose>0 0.78 0.68 0 0 0</pose><geometry><box><size>0.36 0.04 0.42</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_a"><pose>-0.14 0.48 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_b"><pose>0.14 0.48 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_c"><pose>-0.14 0.76 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_d"><pose>0.14 0.76 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="bistro_chairs_t2">
+      <static>true</static>
+      <pose>6.5 0.0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="c1_seat"><pose>0.62 0 0.45 0 0 0</pose><geometry><box><size>0.36 0.36 0.04</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="c1_back"><pose>0.78 0 0.68 0 0 0</pose><geometry><box><size>0.04 0.36 0.42</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_a"><pose>0.48 -0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_b"><pose>0.48 0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_c"><pose>0.76 -0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_d"><pose>0.76 0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_seat"><pose>0 -0.62 0.45 0 0 0</pose><geometry><box><size>0.36 0.36 0.04</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="c2_back"><pose>0 -0.78 0.68 0 0 0</pose><geometry><box><size>0.36 0.04 0.42</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_a"><pose>-0.14 -0.48 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_b"><pose>0.14 -0.48 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_c"><pose>-0.14 -0.76 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_d"><pose>0.14 -0.76 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="bistro_chairs_t3">
+      <static>true</static>
+      <pose>6.5 -2.4 0 0 0 0</pose>
+      <link name="link">
+        <visual name="c1_seat"><pose>0.62 0 0.45 0 0 0</pose><geometry><box><size>0.36 0.36 0.04</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="c1_back"><pose>0.78 0 0.68 0 0 0</pose><geometry><box><size>0.04 0.36 0.42</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_a"><pose>0.48 -0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_b"><pose>0.48 0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_c"><pose>0.76 -0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c1_leg_d"><pose>0.76 0.14 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_seat"><pose>0 -0.62 0.45 0 0 0</pose><geometry><box><size>0.36 0.36 0.04</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="c2_back"><pose>0 -0.78 0.68 0 0 0</pose><geometry><box><size>0.36 0.04 0.42</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_a"><pose>-0.14 -0.48 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_b"><pose>0.14 -0.48 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_c"><pose>-0.14 -0.76 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="c2_leg_d"><pose>0.14 -0.76 0.22 0 0 0</pose><geometry><cylinder><radius>0.016</radius><length>0.44</length></cylinder></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Non-colliding visual floor markers for exact configured waypoints (z <= 0.004m) -->
+    <model name="marker_home">
+      <static>true</static>
+      <pose>0.0 0.0 0.0025 0 0 0</pose>
+      <link name="link">
+        <visual name="dock_pad"><cast_shadows>false</cast_shadows><geometry><box><size>0.58 0.58 0.002</size></box></geometry><material><ambient>0.137 0.106 0.086 1</ambient><diffuse>0.137 0.106 0.086 1</diffuse></material></visual>
+        <visual name="gold_ring"><cast_shadows>false</cast_shadows><pose>0 0 0.0012 0 0 0</pose><geometry><box><size>0.50 0.50 0.001</size></box></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="inner_pad"><cast_shadows>false</cast_shadows><pose>0 0 0.0018 0 0 0</pose><geometry><box><size>0.44 0.44 0.001</size></box></geometry><material><ambient>0.173 0.133 0.110 1</ambient><diffuse>0.173 0.133 0.110 1</diffuse></material></visual>
+        <visual name="sage_dock_strip"><cast_shadows>false</cast_shadows><pose>-0.16 0 0.0024 0 0 0</pose><geometry><box><size>0.05 0.32 0.001</size></box></geometry><material><ambient>0.247 0.431 0.345 1</ambient><diffuse>0.247 0.431 0.345 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="marker_kitchen">
+      <static>true</static>
+      <pose>2.0 2.0 0.0025 0 0 0</pose>
+      <link name="link">
+        <visual name="terracotta_outer"><cast_shadows>false</cast_shadows><geometry><box><size>0.54 0.54 0.002</size></box></geometry><material><ambient>0.761 0.349 0.247 1</ambient><diffuse>0.761 0.349 0.247 1</diffuse></material></visual>
+        <visual name="ivory_center"><cast_shadows>false</cast_shadows><pose>0 0 0.0012 0 0 0</pose><geometry><box><size>0.44 0.44 0.0015</size></box></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+        <visual name="gold_dot"><cast_shadows>false</cast_shadows><pose>0 0 0.0018 0 0 0</pose><geometry><cylinder><radius>0.09</radius><length>0.001</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="marker_table1">
+      <static>true</static>
+      <pose>5.2 2.4 0.0025 0 0 0</pose>
+      <link name="link">
+        <visual name="gold_halo"><cast_shadows>false</cast_shadows><geometry><cylinder><radius>0.24</radius><length>0.002</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="ivory_disc"><cast_shadows>false</cast_shadows><pose>0 0 0.0012 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.0015</length></cylinder></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="marker_table2">
+      <static>true</static>
+      <pose>5.2 0.0 0.0025 0 0 0</pose>
+      <link name="link">
+        <visual name="gold_halo"><cast_shadows>false</cast_shadows><geometry><cylinder><radius>0.24</radius><length>0.002</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="ivory_disc"><cast_shadows>false</cast_shadows><pose>0 0 0.0012 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.0015</length></cylinder></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="marker_table3">
+      <static>true</static>
+      <pose>5.2 -2.4 0.0025 0 0 0</pose>
+      <link name="link">
+        <visual name="gold_halo"><cast_shadows>false</cast_shadows><geometry><cylinder><radius>0.24</radius><length>0.002</length></cylinder></geometry><material><ambient>0.690 0.537 0.243 1</ambient><diffuse>0.690 0.537 0.243 1</diffuse></material></visual>
+        <visual name="ivory_disc"><cast_shadows>false</cast_shadows><pose>0 0 0.0012 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.0015</length></cylinder></geometry><material><ambient>0.980 0.969 0.949 1</ambient><diffuse>0.980 0.969 0.949 1</diffuse></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

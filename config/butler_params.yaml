@@ -1,0 +1,44 @@
+/**:
+  ros__parameters:
+    # Topic and action names
+    submit_order_topic: "/butler/orders/submit"
+    confirm_order_topic: "/butler/orders/confirm"
+    cancel_order_topic: "/butler/orders/cancel"
+    recover_order_topic: "/butler/orders/recover"
+    status_topic: "/butler/status"
+    events_topic: "/butler/events"
+    navigate_action_name: "/navigate_to_pose"
+    wait_for_nav2_active: true
+    bt_navigator_state_service: "/bt_navigator/get_state"
+    nav2_readiness_timeout_sec: 30.0
+    map_frame: "map"
+
+    # Behavior and timing settings
+    require_confirmation: false
+    kitchen_timeout_sec: 15.0
+    table_timeout_sec: 15.0
+    max_nav_retries: 2
+    status_publish_rate_hz: 1.0
+
+    # Verified poses matching worlds/french_door_cafe.world and maps/cafe_map.yaml
+    locations:
+      home:
+        x: 0.0
+        y: 0.0
+        yaw: 0.0
+      kitchen:
+        x: 2.0
+        y: 2.0
+        yaw: 1.5708
+      table1:
+        x: 5.2
+        y: 2.4
+        yaw: 0.0
+      table2:
+        x: 5.2
+        y: 0.0
+        yaw: 0.0
+      table3:
+        x: 5.2
+        y: -2.4
+        yaw: 0.0
