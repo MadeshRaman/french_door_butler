@@ -66,6 +66,11 @@ html, body, #root {
   .app-shell {
     grid-template-columns: 1fr;
   }
+  .sidebar {
+    position: static;
+    height: auto;
+    overflow-y: visible;
+  }
 }
 
 .sidebar {
@@ -75,6 +80,10 @@ html, body, #root {
   flex-direction: column;
   padding: 24px 18px;
   border-right: 1px solid var(--sidebar-divider);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
 .brand-lockup {
@@ -414,9 +423,12 @@ html, body, #root {
   background-color: var(--bg-cream);
 }
 
+button:disabled,
 .btn:disabled {
-  opacity: 0.48;
+  opacity: 0.45;
   cursor: not-allowed;
+  filter: grayscale(35%);
+  box-shadow: none;
 }
 
 .btn-primary {

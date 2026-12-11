@@ -108,6 +108,7 @@ export function App() {
             <button
               key={item.id}
               type="button"
+              aria-current={activeTab === item.id ? "page" : undefined}
               className={`nav-item ${activeTab === item.id ? "active" : ""}`}
               onClick={() => setActiveTab(item.id)}
             >
